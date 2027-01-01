@@ -1,0 +1,66 @@
+name: Unpack project archive
+
+on:
+  push:
+    paths:
+      - ".github/workflows/unpack-project.yml"
+      - "quzhou-pixel-nav.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract project files
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          import shutil
+
+          archive = Path("quzhou-pixel-nav.zip")
+          if not archive.exists():
+              raise SystemExit("Archive not found")
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt archive member: {bad}")
+              z.extractall("/tmp/project")
+
+          root = Path("/tmp/project")
+          candidates = [p.parent for p in root.rglob("index.html") if p.is_file()]
+          if not candidates:
+              raise SystemExit("Could not find project index.html in archive")
+          project = candidates[0]
+          print(f"Using project root: {project}")
+
+          excluded = {".git", "__pycache__"}
+          for item in project.iterdir():
+              if item.name in excluded or item.name == "quzhou-pixel-nav.zip":
+                  continue
+              target = Path(".") / item.name
+              if item.is_dir():
+                  if target.exists():
+                      shutil.copytree(item, target, dirs_exist_ok=True)
+                  else:
+                      shutil.copytree(item, target)
+              else:
+                  shutil.copy2(item, target)
+          PY
+      - name: Commit extracted project
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted file changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Upload complete Quzhou Pixel Nav project"
+          git push
