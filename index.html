@@ -12,27 +12,10 @@
   <div id="labels" aria-hidden="true"></div>
   <header id="brand"><div class="brand-title">衢州 · <em>柯城</em></div><div class="brand-sub">像素导航 · OSM 真实路网</div></header>
   <div id="turn" class="panel" role="status" aria-live="polite"><span id="turnIcon" data-t="straight">↑</span><span id="turnMain">等待选择起终点</span><span id="turnDist" class="px-num"></span></div>
-  <section id="eta" class="panel" aria-label="行程信息">
-    <div class="eta-head"><span class="eta-dot"></span><span>预计到达</span><span id="arrival" class="px-num">--:--</span></div>
-    <div class="eta-big"><span id="remainTime" class="px-num">--:--</span><span class="eta-cap">剩余时间</span></div>
-    <div class="eta-row"><span>剩余路程</span><b id="remainDist" class="px-num">--</b></div>
-    <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
-    <div class="eta-row small"><span id="meterPct">0%</span><span id="routeName">等待选择起终点</span></div>
-  </section>
-  <section id="ctrl" class="panel" aria-label="行驶控制"><div class="ctrl-row">
-    <button id="btnPause" class="btn" type="button">暂停</button><button id="btnSpeed" class="btn px-num" type="button" style="font-size:11px;">1×</button><button id="btnTheme" class="btn" type="button">黑夜</button><button id="btnFollow" class="btn on" type="button">跟随</button><button id="btnBack" class="btn" type="button">重新选择</button>
-  </div></section>
+  <section id="eta" class="panel" aria-label="行程信息"><div class="eta-head"><span class="eta-dot"></span><span>预计到达</span><span id="arrival" class="px-num">--:--</span></div><div class="eta-big"><span id="remainTime" class="px-num">--:--</span><span class="eta-cap">剩余时间</span></div><div class="eta-row"><span>剩余路程</span><b id="remainDist" class="px-num">--</b></div><div class="meter" aria-hidden="true"><div id="meterFill"></div></div><div class="eta-row small"><span id="meterPct">0%</span><span id="routeName">等待选择起终点</span></div></section>
+  <section id="ctrl" class="panel" aria-label="行驶控制"><div class="ctrl-row"><button id="btnPause" class="btn" type="button">暂停</button><button id="btnSpeed" class="btn px-num" type="button" style="font-size:11px;">1×</button><button id="btnTheme" class="btn" type="button">黑夜</button><button id="btnFollow" class="btn on" type="button">跟随</button><button id="btnBack" class="btn" type="button">重新选择</button></div></section>
   <div id="meta"><div class="zoom-row"><button id="zoomOut" class="sq" type="button" aria-label="缩小">−</button><button id="zoomIn" class="sq" type="button" aria-label="放大">+</button><button id="zoomReset" class="sq wide" type="button">全城</button></div><div class="credit">路网数据 © OpenStreetMap contributors · 衢州柯城</div></div>
-  <div id="intro" class="overlay show" role="dialog" aria-label="选择起点和终点"><div class="intro-card panel">
-    <div class="intro-kicker">QUZHOU · KECHENG — PIXEL NAV</div><h1>衢州 · 柯城 <em>像素导航</em></h1>
-    <p class="intro-desc">真实路网 OSM · 11.8 × 8.9 km 建成区 · <span id="statSig">–</span> 个十字灯标路口 · <span id="statCars">–</span> 辆自动车流</p>
-    <div class="in-row"><i class="badge a">A</i><span class="in-lab">起点</span><select id="inStart" aria-label="选择起点"></select></div>
-    <div class="in-row"><i class="badge b">B</i><span class="in-lab">终点</span><select id="inEnd" aria-label="选择终点"></select></div>
-    <div id="introStatus" class="in-status">从下拉选择起点和终点，或点击地图依次点选</div>
-    <div class="in-actions"><button id="btnStart" class="btn primary" type="button" disabled>开始导航</button><button id="btnSwap" class="btn ghost" type="button">交换起终点</button></div>
-    <label class="in-check"><input type="checkbox" id="chkInfill" checked><span>补足示意街区建筑（OSM 未录入轮廓的街区，非实测）</span></label>
-    <div class="in-foot">滚轮缩放 · 拖拽平移 · 空格暂停 · T 切换昼夜 · R 重新选择</div>
-  </div></div>
+  <div id="intro" class="overlay show" role="dialog" aria-label="选择起点和终点"><div class="intro-card panel"><div class="intro-kicker">QUZHOU · KECHENG — PIXEL NAV</div><h1>衢州 · 柯城 <em>像素导航</em></h1><p class="intro-desc">真实路网 OSM · 11.8 × 8.9 km 建成区 · <span id="statSig">–</span> 个十字灯标路口 · <span id="statCars">–</span> 辆自动车流</p><div class="in-row"><i class="badge a">A</i><span class="in-lab">起点</span><select id="inStart" aria-label="选择起点"></select></div><div class="in-row"><i class="badge b">B</i><span class="in-lab">终点</span><select id="inEnd" aria-label="选择终点"></select></div><div id="introStatus" class="in-status">从下拉选择起点和终点，或点击地图依次点选</div><div class="in-actions"><button id="btnStart" class="btn primary" type="button" disabled>开始导航</button><button id="btnSwap" class="btn ghost" type="button">交换起终点</button></div><label class="in-check"><input type="checkbox" id="chkInfill" checked><span>补足示意街区建筑（OSM 未录入轮廓的街区，非实测）</span></label><div class="in-foot">滚轮缩放 · 拖拽平移 · 空格暂停 · T 切换昼夜 · R 重新选择</div></div></div>
   <div id="toast" class="panel" role="status" aria-live="polite"></div>
   <div id="banner" class="panel" role="dialog" aria-label="到达终点"><div class="banner-title">已到达终点</div><div class="banner-sub" id="bannerSub"></div><div class="banner-btns"><button id="btnAgain" class="btn primary" type="button">再来一程</button><button id="btnNewRoute" class="btn ghost" type="button">换条路线</button></div></div>
   <div id="loading"><div class="loading-box"><div class="loading-title">正在生成城市底图…</div><div class="loading-sub">2400 × 1800 像素 · 480 栋 OSM 实测建筑 · 2591 条路段 · 54 个灯标路口</div></div></div>
